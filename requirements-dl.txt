@@ -1,0 +1,4 @@
+# Yalnızca tools/dl_karsilastir.py için (isteğe bağlı, büyük indirme)
+-r requirements.txt
+torch>=2.2
+torchvision>=0.17

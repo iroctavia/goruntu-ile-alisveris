@@ -1,0 +1,108 @@
+urun_id,ad,kategori,birim,kaynak
+sutlu_cikolata_80g,Sütlü Çikolata 80 g,Atıştırmalık,adet,sentetik
+bitter_cikolata_80g,Bitter Çikolata %70 80 g,Atıştırmalık,adet,sentetik
+findikli_gofret,Fındıklı Gofret 36 g,Atıştırmalık,adet,sentetik
+kakaolu_biskuvi,Kakaolu Bisküvi 300 g,Atıştırmalık,paket,sentetik
+findik_kremasi_400g,Kakaolu Fındık Kreması 400 g,Kahvaltılık,kavanoz,sentetik
+sut_1l,Tam Yağlı Süt 1 L,Süt Ürünleri,kutu,sentetik
+makarna_500g,Spagetti Makarna 500 g,Temel Gıda,paket,sentetik
+kola_1l,Kola 1 L,İçecek,şişe,sentetik
+patates_cipsi_150g,Patates Cipsi 150 g,Atıştırmalık,paket,sentetik
+muz_kg,Muz (kg),Meyve-Sebze,kg,sentetik
+gs_muz,Muz (kg),Meyve-Sebze,adet,grocery
+gs_avokado,Avokado (adet),Meyve-Sebze,adet,grocery
+gs_elma,Elma (kg),Meyve-Sebze,adet,grocery
+gs_portakal,Portakal (kg),Meyve-Sebze,adet,grocery
+gs_limon,Limon (kg),Meyve-Sebze,adet,grocery
+gs_kivi,Kivi (kg),Meyve-Sebze,adet,grocery
+gs_armut,Armut (kg),Meyve-Sebze,adet,grocery
+gs_ananas,Ananas (adet),Meyve-Sebze,adet,grocery
+gs_nar,Nar (kg),Meyve-Sebze,adet,grocery
+gs_kavun,Kavun (kg),Meyve-Sebze,adet,grocery
+gs_domates,Domates (kg),Meyve-Sebze,adet,grocery
+gs_salatalik,Salatalık (kg),Meyve-Sebze,adet,grocery
+gs_biber,Biber (kg),Meyve-Sebze,adet,grocery
+gs_patlican,Patlıcan (kg),Meyve-Sebze,adet,grocery
+gs_patates,Patates (kg),Meyve-Sebze,adet,grocery
+gs_sogan,Kuru soğan (kg),Meyve-Sebze,adet,grocery
+gs_havuc,Havuç (kg),Meyve-Sebze,adet,grocery
+gs_sut,Süt 1 L (genel),Süt Ürünleri,adet,grocery
+gs_meyve_suyu,Meyve suyu 1 L (genel),İçecek,adet,grocery
+gs_yogurt,Yoğurt (genel),Süt Ürünleri,adet,grocery
+banabi_kakaolu,banabi Kakaolu Kek,Atıştırmalık,adet,katalog
+banabi_muzlu_kek,banabi Kakao Kaplamalı Muzlu Soslu Kek 45 g,Atıştırmalık,adet,katalog
+banabi_rulo,banabi Çilek Aromalı Rulo Kek,Atıştırmalık,adet,katalog
+banabi_waffle,banabi Waffle,Atıştırmalık,adet,katalog
+bingo_sivi,Bingo Sıvı Deterjan,Temizlik,adet,katalog
+biscolata_mood,Biscolata Mood,Atıştırmalık,adet,katalog
+biscolata_stix,Biscolata Stix,Atıştırmalık,adet,katalog
+canga,Çanga,Atıştırmalık,adet,katalog
+cappy_meyve_suyu,Cappy Meyve Suyu 200 ml,İçecek,adet,katalog
+coca_cola,Coca-Cola 1 L,İçecek,adet,katalog
+crown_cola,Crown Cola 1 L,İçecek,adet,katalog
+crown_gazoz,Crown Gazoz,İçecek,adet,katalog
+dido,Ülker Dido,Atıştırmalık,adet,katalog
+doritos_taco,Doritos Taco,Atıştırmalık,adet,katalog
+dost_laktozsuz,Dost Laktozsuz Süt 1 L,Süt Ürünleri,adet,katalog
+ekmek,Ekmek,Temel Gıda,adet,katalog
+eti_badem_kraker,Eti Badem Kraker,Atıştırmalık,adet,katalog
+eti_balik,Eti Balık Kraker,Atıştırmalık,adet,katalog
+eti_browni,Eti Browni Intense,Atıştırmalık,adet,katalog
+eti_bumbo,Eti Bumbo,Atıştırmalık,adet,katalog
+eti_gong,Eti Gong,Atıştırmalık,adet,katalog
+eti_nero,Eti Nero,Atıştırmalık,adet,katalog
+eti_topkek,Eti Topkek,Atıştırmalık,adet,katalog
+eti_tutku,Eti Tutku,Atıştırmalık,adet,katalog
+fairy,Fairy Bulaşık Deterjanı,Temizlik,adet,katalog
+fanta,Fanta 1 L,İçecek,adet,katalog
+fanta_kutu,Fanta Kutu 330 ml,İçecek,adet,katalog
+filiz_makarna,Filiz Makarna 500 g,Temel Gıda,adet,katalog
+fol_life,Fol Life Meyve Topları 96 g,Atıştırmalık,adet,katalog
+gofgof_cikolatali,Gofgof Çikolatalı Gofret,Atıştırmalık,adet,katalog
+gofgof_findikli,Gofgof Fındıklı Gofret 33 g,Atıştırmalık,adet,katalog
+hero_baby,Hero Baby Kavanoz Mama,Bebek,adet,katalog
+hosbes,Hoşbeş Gofret,Atıştırmalık,adet,katalog
+icim_sut,İçim Doğal Süt 1 L,Süt Ürünleri,adet,katalog
+jucy_visne,Jucy Vişne Nektarı 1 L,İçecek,adet,katalog
+kalsiyum_yumurta,Kalsiyumlu Yumurta,Kahvaltılık,adet,katalog
+karmen_findikli,Karmen Bütün Fındıklı Çikolata 360 g,Atıştırmalık,adet,katalog
+karmen_sutlu,Karmen Sütlü Çikolata Kaplamalı Kek,Atıştırmalık,adet,katalog
+keks_kare,Keks Kare,Atıştırmalık,adet,katalog
+kibrit_patates,Kibrit Patates Cipsi Deniz Tuzlu,Atıştırmalık,adet,katalog
+lays_firindan,Lay's Fırından,Atıştırmalık,adet,katalog
+magma,Magma Çikolatalı Kek,Atıştırmalık,adet,katalog
+maximus,Maximus,Atıştırmalık,adet,katalog
+mis_balli_sut,Mis Ballı Süt 200 ml,Süt Ürünleri,adet,katalog
+mis_cilekli_sut,Mis Çilekli Süt 200 ml,Süt Ürünleri,adet,katalog
+mis_kakaolu_sut,Mis Kakaolu Süt 200 ml,Süt Ürünleri,adet,katalog
+mis_muzlu_sut,Mis Muz Aromalı Süt 200 ml,Süt Ürünleri,adet,katalog
+nesquik_gevrek,Nesquik Mısır Gevreği,Kahvaltılık,adet,katalog
+nesquik_gofret,Nesquik Gofret,Atıştırmalık,adet,katalog
+nohut_cipsi,Nohut Cipsi Kajun,Atıştırmalık,adet,katalog
+omo_sivi,OMO Sıvı Deterjan,Temizlik,adet,katalog
+omo_toz,OMO Active Fresh Toz Deterjan,Temizlik,adet,katalog
+pasta_veneta,Pasta Veneta Kalem Makarna,Temel Gıda,adet,katalog
+pepsi,Pepsi 1 L,İçecek,adet,katalog
+piyale_corba,Piyale Hazır Çorba,Temel Gıda,adet,katalog
+probis,Probis,Atıştırmalık,adet,katalog
+purina_one,Purina One Kedi Maması,Evcil Hayvan,adet,katalog
+saban_fasulye,Şaban Kuru Fasulye,Temel Gıda,adet,katalog
+saban_nohut,Şaban Nohut,Temel Gıda,adet,katalog
+saklikoy,McVitie's Saklıköy Granolalı,Atıştırmalık,adet,katalog
+snickers,Snickers,Atıştırmalık,adet,katalog
+sniti_biskuvi,Sniti Kakao Kremalı Sandviç Bisküvi,Atıştırmalık,adet,katalog
+topi_tanem,Topi Tanem Çikolatalı,Atıştırmalık,adet,katalog
+ulker_biskrem,Ülker Biskrem,Atıştırmalık,adet,katalog
+ulker_cubuk_kraker,Ülker Çubuk Kraker,Atıştırmalık,adet,katalog
+ulker_dankek,Ülker Dankek Rulo Kek,Atıştırmalık,adet,katalog
+ulker_halley,Ülker Halley,Atıştırmalık,adet,katalog
+ulker_paylasmalik,Ülker Paylaşmalık Çikolatalı Gofret 4'lü,Atıştırmalık,adet,katalog
+ulker_potibor,Ülker Pötibör,Atıştırmalık,adet,katalog
+vanish,Vanish Leke Çıkarıcı,Temizlik,adet,katalog
+wafer_master,Wafer Master Rolls 240 g,Atıştırmalık,adet,katalog
+wapps,Wapps,Atıştırmalık,adet,katalog
+whiskas,Whiskas Kedi Maması,Evcil Hayvan,adet,katalog
+yogurt,Yoğurt (kova),Süt Ürünleri,adet,katalog
+yummy_yumurta,Yummy Yumurta,Kahvaltılık,adet,katalog
+zuber_bitter,Züber Dark Chocolate 42 g,Atıştırmalık,adet,katalog
+zuber_sutlu,Züber Milk Chocolate 42 g,Atıştırmalık,adet,katalog

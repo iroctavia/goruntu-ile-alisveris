@@ -1,0 +1,57 @@
+k-NN: doğruluk = %69.7
+               precision    recall  f1-score   support
+
+    gs_ananas       0.49      0.92      0.64        26
+     gs_armut       0.58      0.83      0.68       116
+   gs_avokado       0.45      0.71      0.55        41
+     gs_biber       0.75      0.68      0.71       112
+   gs_domates       0.70      0.86      0.77       127
+      gs_elma       0.61      0.68      0.64       147
+     gs_havuc       1.00      0.58      0.74        43
+     gs_kavun       0.87      0.39      0.54       136
+      gs_kivi       0.49      0.59      0.53        46
+     gs_limon       0.57      0.69      0.62        42
+gs_meyve_suyu       0.94      0.77      0.85       139
+       gs_muz       0.83      0.53      0.65        45
+       gs_nar       0.64      0.54      0.58        26
+   gs_patates       0.67      0.53      0.59        75
+  gs_patlican       1.00      0.50      0.67        22
+  gs_portakal       0.68      0.49      0.57        57
+ gs_salatalik       0.82      0.82      0.82        28
+     gs_sogan       0.28      0.71      0.40        38
+       gs_sut       0.91      0.85      0.88       136
+    gs_yogurt       0.97      0.83      0.90       139
+
+     accuracy                           0.70      1541
+    macro avg       0.71      0.68      0.67      1541
+ weighted avg       0.75      0.70      0.70      1541
+
+
+SVM: doğruluk = %70.0
+               precision    recall  f1-score   support
+
+    gs_ananas       0.88      0.81      0.84        26
+     gs_armut       0.78      0.22      0.34       116
+   gs_avokado       0.83      0.73      0.78        41
+     gs_biber       0.73      0.56      0.64       112
+   gs_domates       0.57      0.93      0.71       127
+      gs_elma       0.63      0.65      0.64       147
+     gs_havuc       0.80      0.77      0.79        43
+     gs_kavun       0.74      0.31      0.44       136
+      gs_kivi       0.70      0.65      0.67        46
+     gs_limon       0.63      0.90      0.75        42
+gs_meyve_suyu       0.81      0.94      0.87       139
+       gs_muz       0.67      0.91      0.77        45
+       gs_nar       0.00      0.00      0.00        26
+   gs_patates       0.51      0.83      0.63        75
+  gs_patlican       0.76      0.59      0.67        22
+  gs_portakal       0.67      0.77      0.72        57
+ gs_salatalik       0.56      0.96      0.71        28
+     gs_sogan       0.00      0.00      0.00        38
+       gs_sut       0.82      0.97      0.89       136
+    gs_yogurt       0.80      0.96      0.88       139
+
+     accuracy                           0.70      1541
+    macro avg       0.65      0.67      0.64      1541
+ weighted avg       0.69      0.70      0.66      1541
+
