@@ -46,7 +46,7 @@ streamlit run app.py           # arayüzü aç -> tarayıcıda http://localhost:
 
 Teslim edilen klasörde fiyat tablosu, örnek görüntüler ve eğitilmiş model hazır, doğrudan çalışır. Her şeyi sıfırdan üretmek istersen: `python tools/make_samples.py` (temsili fiyatlar + yapay görüntüler), ardından 3. bölümdeki adımlar.
 
-Arayüzde sol menüden modu seç. Görüntü kaynağı olarak **Kamera**, **Galeriden yükle** ya da **Örnek görüntü** seçebilirsin. "Ara işlem adımlarını göster" kutusu açıkken her adımın çıktısı (maske, açma, kapama, k-means kümeleri, Otsu eşiği...) sayfanın altında görünür. Sunumda bu kısmı aç.
+Arayüzde sol menüden modu seç. Görüntü kaynağı olarak **Kamera** ya da **Galeriden yükle** seçebilirsin. Fiyat karşılaştırma modunda arama yöntemi "İnternette görsel arama" ya da "Yerel katalog" olabilir. Arka plan görselleri `assets/` klasöründe.
 
 **Telefondan kullanmak için:** Bilgisayar ve telefon aynı Wi-Fi ağındaysa `streamlit run app.py` komutunun yazdığı "Network URL" adresini telefonda aç. Not: tarayıcılar kamerayı yalnızca güvenli bağlantıda (https ya da localhost) açar. Telefonda kamera açılmazsa fotoğrafı normal kamerayla çekip **Galeriden yükle** seçeneğini kullan.
 
@@ -127,7 +127,7 @@ Freiburg ürünlerini sonra kaldırmak için: `python tools/urun_ekle.py <zip> -
 
 Olgunluk modu eğitim gerektirmez, kurallarla çalışır. Eşikler `core/config.py` (maske renk aralıkları) ve `core/ripeness.py` (olgunluk renk sınıfları) dosyalarındadır. Kendi market fotoğraflarında meyveler bulunamıyorsa:
 
-1. "Ara işlem adımlarını göster" kutusunu aç ve **ham maskeye** bak.
+1. Ara adımları görmek için `core/ripeness.py` içindeki `analyze` fonksiyonunun döndürdüğü `steps` sözlüğüne (ham maske, açma, kapama, etiketler) bak.
 2. Meyve maskede yoksa `config.py` içindeki `hue_bands`, `s_min` ve `v_min` değerlerini gevşet.
 3. Arka plan da maskeye giriyorsa (kasa, etiket) aralığı daralt ya da başka bir bölütleme yöntemi seç.
 4. "Nesne içi renk tonu histogramı" grafiği, meyvenin gerçek H değerlerini gösterir. Eşikleri buna bakarak seç.
@@ -191,4 +191,4 @@ goruntu_alisveris/
 * Çok yoğun reyonlarda (200 domates, iç içe muz salkımları) meyveleri tek tek ayırmak klasik yöntemlerle kusursuz olmaz: büyük domatesler bazen ikiye bölünür, muzlarda bölge bazlı analize geçilir. En iyi sonuç birkaç meyvelik yakın çekimde alınır; gerekirse arayüzdeki "İlgi alanı" kaydırıcılarıyla kırp.
 * Olgunluk yalnızca kabuk rengine ve şekline dayanır. Sertlik, koku ve karpuzdaki tıklatma sesi görüntüden ölçülemez.
 * Avokado kuralları Hass türü içindir. Olgunlaşınca da yeşil kalan türlerde (ör. Fuerte) renk ipucu çalışmaz.
-* Market ışığı renkleri kaydırır. Gerekirse "Gri-dünya beyaz dengesi" kutusunu aç.
+* Market ışığı renkleri kaydırır. Gerekirse "Market ışığı dengesi" kutusunu aç (gri-dünya beyaz dengesi).
