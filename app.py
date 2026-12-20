@@ -160,7 +160,6 @@ beyaz = st.sidebar.checkbox("Market ışığı dengesi", value=False,
                                  "görüntüyü maviye kaydırabilir, o yüzden varsayılan kapalı.")
 KEY = lens.api_key()
 tema("arka_urun.jpg" if mod.startswith("🔎") else "arka_meyve.jpg")
-st.sidebar.caption("🌐 SerpApi anahtarı: " + ("bulundu ✅" if KEY else "yok (çevrimdışı mod)"))
 
 
 if mod.startswith("🔎"):
