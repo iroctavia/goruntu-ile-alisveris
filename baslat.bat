@@ -17,8 +17,15 @@ if not exist ".venv\Scripts\python.exe" (
     python -m venv .venv
     if errorlevel 1 goto hata
     ".venv\Scripts\python.exe" -m pip install --upgrade pip >nul
+)
+
+rem requirements.txt değiştiyse (yeni kütüphane eklendiyse) eksikleri yükle
+fc /b requirements.txt ".venv\kurulu.txt" >nul 2>nul
+if errorlevel 1 (
+    echo Kutuphaneler yukleniyor...
     ".venv\Scripts\python.exe" -m pip install -r requirements.txt
     if errorlevel 1 goto hata
+    copy /y requirements.txt ".venv\kurulu.txt" >nul
 )
 
 echo Uygulama baslatiliyor... Kapatmak icin bu pencereyi kapatin.
