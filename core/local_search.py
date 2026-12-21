@@ -68,6 +68,9 @@ class Katalog:
         if cache.exists():
             data = pickle.loads(cache.read_bytes())
             if data.get("stamp") == stamp:
+                # Proje klasörü taşınmış olabilir: fotoğraf yollarını bugünkü konuma göre yeniden kur
+                for it in data["items"]:
+                    it["foto"] = self.root / it["urun_id"] / Path(it["foto"]).name
                 return data["items"]
         items = []
         for p in files:

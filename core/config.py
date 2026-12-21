@@ -54,7 +54,7 @@ FRUITS = {
         "gunluk_olgunlasma": 10,
     },
     "avokado": {
-        "ad": "Avokado (Hass)",
+        "ad": "Avokado",
         "hue_bands": [(20, 95)],                 # yeşil (ham) kabuk
         "dark_v_max": 90,                        # + koyu mor/siyah (olgun) kabuk: V <= 90
         "s_min": 40, "v_min": 30,

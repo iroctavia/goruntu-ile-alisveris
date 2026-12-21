@@ -4,10 +4,10 @@ Görüntü İşleme dersi projesi. Uygulamanın iki modu var:
 
 | Mod | Ne yapar? | Kullanılan başlıca yöntemler |
 |---|---|---|
-| **🔎 Fiyat karşılaştır** | Arkadaşının evinde gördüğün bir ürünü (çikolata, gofret, süt, makarna...) kamerayla çekersin ya da galeriden yüklersin. Ürün Google Lens gibi internette görsel olarak aranır, ne olduğu bulunur ve online marketlerdeki fiyatları listelenir. Sonuçları markete göre filtreleyebilir, ucuzdan pahalıya ya da pahalıdan ucuza sıralayabilirsin. İnternet yoksa ürün yerel katalogda (Türk markası ürün fotoğrafları) aranır. | İnternette görsel arama (Google Lens, SerpApi); çevrimdışı: **ORB** anahtar noktaları + **RANSAC** homografi + HSV histogram kesişimi; ayrıca HSV histogramı + HOG ile **k-NN** / **SVM** sınıflandırıcı |
-| **🍌 Markette olgunluk** | Tek bir meyvenin ya da tüm reyonun (muz, domates, avokado, karpuz) fotoğrafını çekersin. Uygulama her meyveyi ayrı ayrı bulur, olgunluk yüzdesini hesaplar, "alınabilir mi?" diye karar verir ve **en iyi seçimi** resim üzerinde işaretler. | HSV **çift eşikleme**, **K-means** (Lab), **Otsu** (kendi yazdığımız), **açma/kapama/delik doldurma**, **8-komşuluk** bağlantılı bileşen etiketleme, mesafe dönüşümü + **watershed**, sınır çıkarma |
+| **Fiyat karşılaştır** | Arkadaşının evinde gördüğün bir ürünü (çikolata, gofret, süt, makarna...) kamerayla çekersin ya da galeriden yüklersin. Ürün Google Lens gibi internette görsel olarak aranır, ne olduğu bulunur ve online marketlerdeki fiyatları listelenir. Sonuçları markete göre filtreleyebilir, ucuzdan pahalıya ya da pahalıdan ucuza sıralayabilirsin. İnternet yoksa ürün yerel katalogda (Türk markası ürün fotoğrafları) aranır. | İnternette görsel arama (Google Lens, SerpApi); çevrimdışı: **ORB** anahtar noktaları + **RANSAC** homografi + HSV histogram kesişimi; ayrıca HSV histogramı + HOG ile **k-NN** / **SVM** sınıflandırıcı |
+| **Olgunluk analizi** | Tek bir meyvenin ya da tüm reyonun (muz, domates, avokado, karpuz) fotoğrafını çekersin. Meyvenin türünü uygulama kendisi bulur (SerpApi anahtarı varsa Google Lens, yoksa renk tonu + şekil ölçüleri + SVM; kod: `core/meyve_tanima.py`). Her meyveyi ayrı ayrı bulur, olgunluk yüzdesini hesaplar, "alınabilir mi?" diye karar verir ve **en iyi seçimi** resim üzerinde işaretler. | HSV **çift eşikleme**, **K-means** (Lab), **Otsu** (kendi yazdığımız), **açma/kapama/delik doldurma**, **8-komşuluk** bağlantılı bileşen etiketleme, mesafe dönüşümü + **watershed**, sınır çıkarma |
 
-> ⚠️ **Fiyatlar hakkında:** İnternette arama yönteminde fiyatlar Google Alışveriş ve Google Lens sonuçlarından anlık gelir (gerçek veridir, ama Google'ın listelediği satıcılarla sınırlıdır). Çevrimdışı yöntemlerde (yerel katalog, sınıflandırıcı) fiyatlar `data/fiyatlar.csv` dosyasındaki **temsili (sahte)** verilerdir.
+> ⚠️ **Fiyatlar hakkında:** İnternette arama yönteminde fiyatlar Google Alışveriş ve Google Lens sonuçlarından anlık gelir (gerçek veridir, ama Google'ın listelediği satıcılarla sınırlıdır). Çevrimdışı yöntemde (yerel katalog) fiyatlar `data/fiyatlar.csv` dosyasındaki **temsili (sahte)** verilerdir.
 
 Her adımın hangi derse dayandığı ve nasıl çalıştığı [docs/TEKNIK_DOKUMAN.md](docs/TEKNIK_DOKUMAN.md) dosyasında, hocanın sorabileceği sorular ve cevapları [docs/SORU_CEVAP.md](docs/SORU_CEVAP.md) dosyasında.
 
@@ -46,7 +46,7 @@ streamlit run app.py           # arayüzü aç -> tarayıcıda http://localhost:
 
 Teslim edilen klasörde fiyat tablosu, örnek görüntüler ve eğitilmiş model hazır, doğrudan çalışır. Her şeyi sıfırdan üretmek istersen: `python tools/make_samples.py` (temsili fiyatlar + yapay görüntüler), ardından 3. bölümdeki adımlar.
 
-Arayüzde sol menüden modu seç. Görüntü kaynağı olarak **Kamera** ya da **Galeriden yükle** seçebilirsin. Fiyat karşılaştırma modunda arama yöntemi "İnternette görsel arama" ya da "Yerel katalog" olabilir. Arka plan görselleri `assets/` klasöründe.
+Arayüzde üstteki menüden modu seç (**Fiyat karşılaştır** / **Olgunluk analizi**). Görüntü kaynağı olarak **Kamera ile çek** ya da **Galeriden yükle** seçebilirsin. Arama yöntemini uygulama kendisi seçer: SerpApi anahtarı varsa önce internette görsel arama (Google Lens) yapılır; anahtar yoksa, bağlantı hatası olursa ya da sonuç çıkmazsa yerel katalogda (ORB + RANSAC) aranır. Kullanılan yöntem sonuçların üstünde yazar. Her adımın çıktısı (ön işleme, kenarlar, maske, açma, kapama, k-means kümeleri, Otsu eşiği...) sonuçların altındaki **Görüntü işleme adımları** bölümündedir. Sunumda bu bölümü aç.
 
 **Telefondan kullanmak için:** Bilgisayar ve telefon aynı Wi-Fi ağındaysa `streamlit run app.py` komutunun yazdığı "Network URL" adresini telefonda aç. Not: tarayıcılar kamerayı yalnızca güvenli bağlantıda (https ya da localhost) açar. Telefonda kamera açılmazsa fotoğrafı normal kamerayla çekip **Galeriden yükle** seçeneğini kullan.
 
@@ -60,7 +60,7 @@ Google Lens'in herkese açık resmi bir API'si yok. Uygulama Lens ve Google Alı
    ```toml
    SERPAPI_KEY = "senin-anahtarin"
    ```
-4. Uygulamayı yeniden başlat. Sol menüde "SerpApi anahtarı: bulundu ✅" yazmalı.
+4. Uygulamayı yeniden başlat. Sağ üstte "Çevrimiçi · Google Lens" yazmalı.
 
 > 🔒 `secrets.toml` dosyası `.gitignore` içinde, GitHub'a **yüklenmez**. Anahtarını kimseyle paylaşma; hocana göstermek için uygulamayı kendi bilgisayarında çalıştır.
 
@@ -127,9 +127,9 @@ Freiburg ürünlerini sonra kaldırmak için: `python tools/urun_ekle.py <zip> -
 
 Olgunluk modu eğitim gerektirmez, kurallarla çalışır. Eşikler `core/config.py` (maske renk aralıkları) ve `core/ripeness.py` (olgunluk renk sınıfları) dosyalarındadır. Kendi market fotoğraflarında meyveler bulunamıyorsa:
 
-1. Ara adımları görmek için `core/ripeness.py` içindeki `analyze` fonksiyonunun döndürdüğü `steps` sözlüğüne (ham maske, açma, kapama, etiketler) bak.
+1. "Ara işlem adımlarını göster" kutusunu aç ve **ham maskeye** bak.
 2. Meyve maskede yoksa `config.py` içindeki `hue_bands`, `s_min` ve `v_min` değerlerini gevşet.
-3. Arka plan da maskeye giriyorsa (kasa, etiket) aralığı daralt ya da başka bir bölütleme yöntemi seç.
+3. Arka plan da maskeye giriyorsa (kasa, etiket) `config.py` içindeki aralığı daralt ya da ROI ile kırp.
 4. "Nesne içi renk tonu histogramı" grafiği, meyvenin gerçek H değerlerini gösterir. Eşikleri buna bakarak seç.
 
 ## 6. Klasik ve derin öğrenme karşılaştırması (isteğe bağlı)
@@ -191,4 +191,4 @@ goruntu_alisveris/
 * Çok yoğun reyonlarda (200 domates, iç içe muz salkımları) meyveleri tek tek ayırmak klasik yöntemlerle kusursuz olmaz: büyük domatesler bazen ikiye bölünür, muzlarda bölge bazlı analize geçilir. En iyi sonuç birkaç meyvelik yakın çekimde alınır; gerekirse arayüzdeki "İlgi alanı" kaydırıcılarıyla kırp.
 * Olgunluk yalnızca kabuk rengine ve şekline dayanır. Sertlik, koku ve karpuzdaki tıklatma sesi görüntüden ölçülemez.
 * Avokado kuralları Hass türü içindir. Olgunlaşınca da yeşil kalan türlerde (ör. Fuerte) renk ipucu çalışmaz.
-* Market ışığı renkleri kaydırır. Gerekirse "Market ışığı dengesi" kutusunu aç (gri-dünya beyaz dengesi).
+* Market ışığı renkleri kaydırır. Gri-dünya beyaz dengesi kodda hazır (`preprocessing.gray_world_white_balance`) ama tek renkli sahnelerde görüntüyü kaydırdığı için arayüzde kapalıdır.

@@ -1,0 +1,14 @@
+# Arayüz teması: sade, modern, koyu
+[theme]
+base = "dark"
+primaryColor = "#3DDC97"
+backgroundColor = "#0D1014"
+secondaryBackgroundColor = "#161B22"
+textColor = "#E6E9EF"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

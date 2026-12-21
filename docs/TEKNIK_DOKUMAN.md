@@ -79,7 +79,7 @@ Girdi → [1] Gauss + yeniden örnekleme → [2] Medyan filtre → [3] (isteğe 
 
 **Neden medyan, neden ortalama değil?** Ortalama (kutu) ve Gauss filtreleri **lineerdir** ve kenarları bulanıklaştırır. Medyan **lineer olmayan** bir filtredir: tek bir aşırı değer (tuz-biber gürültüsü, düşük ışıktaki kamera gürültüsü) ortancayı değiştiremez, bu yüzden tamamen yok olur. Basamak biçimindeki kenarlar da korunur. Olgunluk hesabında meyvenin kenarındaki renk geçişini korumak istediğimiz için bu önemli.
 
-### 3.3 Gri-dünya beyaz dengesi (Ders 2), isteğe bağlı (arayüzde "Market ışığı dengesi")
+### 3.3 Gri-dünya beyaz dengesi (Ders 2), isteğe bağlı
 **Model:** Kameraya düşen değer f(x,y) = i(x,y) · r(x,y), yani **aydınlatma × yansıma**. Bizi ilgilendiren r (meyvenin gerçek rengi). Market ışığı sarımsıysa i'nin rengi her pikseli sarıya kaydırır ve yeşil muz olgun görünebilir.
 
 **Gri-dünya varsayımı:** "Sahnenin ortalama rengi gridir." Her kanal (B, G, R), ortalaması üç kanalın genel ortalamasına eşit olacak şekilde ölçeklenir. Böylece i'nin renk etkisi kabaca bölünür.
@@ -109,13 +109,13 @@ Görüntü → Ön işleme → Ürünü kırp → Öznitelik vektörü (587 boyu
 
 ### 4.0 Üç arama yöntemi
 
-Mod 1'de ürünün ne olduğunu bulmak için üç yöntem var. Arayüzde "Arama yöntemi" seçeneğiyle değiştirilir.
+Mod 1'de ürünün ne olduğunu bulmak için üç yöntem var. Arayüzde yöntem seçilmez, uygulama kendisi karar verir: SerpApi anahtarı varsa Google Lens; yoksa, hata olursa ya da sonuç çıkmazsa yerel katalog. Sınıflandırıcı arayüzden kaldırıldı; kodu (`core/recognition.py`, `tools/train.py`) ve ölçülen sonuçları ders yöntemlerini göstermek için duruyor.
 
 | Yöntem | Ne zaman? | Hangi ürünleri bulur? | Fiyatlar |
 |---|---|---|---|
 | 🌐 İnternette görsel arama (Google Lens) | SerpApi anahtarı varsa (varsayılan) | İnternette fotoğrafı olan neredeyse her ürün | Gerçek, anlık (Google Alışveriş) |
 | 📁 Yerel katalog | İnternet/anahtar yoksa | Katalogdaki 77 ürün | Temsili |
-| Sınıflandırıcı (k-NN / SVM), arayüzde yok | Kodda ve `tools/train.py` ile karşılaştırma için | Eğitilen 20 sınıf (genel ürün türü) | - |
+| 🧠 Sınıflandırıcı (k-NN / SVM) | Ders yöntemlerini göstermek için | Eğitilen 20 sınıf (genel ürün türü) | Temsili |
 
 **Neden sınıflandırıcıdan görsel aramaya geçtik?** Sınıflandırıcı yalnızca eğitimde gördüğü sınıfları tanır; markette binlerce ürün var ve her yeni ürün için fotoğraf toplayıp yeniden eğitmek gerekir. Görsel arama ise "bu fotoğrafa en çok benzeyen fotoğraf hangisi?" sorusunu sorar: yeni ürün eklemek için tek bir fotoğraf yeter, eğitim gerekmez. Bu yaklaşıma **içerik tabanlı görüntü erişimi** (CBIR) denir.
 
@@ -441,7 +441,7 @@ Ders 1'deki ayrımla: klasik yöntemde **insan → filtre → sonuç**, derin ö
 
 1. **Problem (1 dk):** İki senaryo, gerçek hayattan örnek.
 2. **Canlı demo, Mod 1 (2 dk):** Galeriden bir ürün yükle → tanıma sonucu → marketleri filtrele → sıralamayı değiştir.
-3. **Arka planda ne oldu? (3 dk):** Slaytlarda ön işleme → ORB anahtar noktaları → RANSAC eşleşmeleri adımlarını göster. Sınıflandırıcı denemesinin karışıklık matrisini (`models/karisiklik_svm.png`) göster ve neden görsel aramaya geçtiğimizi anlat.
+3. **Arka planda ne oldu? (3 dk):** "Ara işlem adımları"nı aç: ön işleme → Canny/Sobel/LoG → kırpma → renk histogramı. k-NN ile SVM'i değiştirip sonucu göster. Karışıklık matrisini göster.
 4. **Canlı demo, Mod 2 (2 dk):** Muz reyonu → olgunluk yüzdeleri → en iyi seçim. "Ne zaman tüketeceksin?" seçimini değiştirince en iyi seçimin değiştiğini göster.
 5. **Arka planda ne oldu? (4 dk):** Ham maske → açma → kapama → delik doldurma → etiketler. Bölütleme yöntemini değiştir: K-means kümeleri ve J grafiği; Otsu'da üç eşik (kendi Otsu'muz, OpenCV, iteratif) yan yana.
 6. **Karpuz (1 dk):** Dört ipucu ve "karpuz neden bekletilmez?".
