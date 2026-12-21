@@ -10,6 +10,7 @@ import streamlit as st
 
 LOGO = Path(__file__).resolve().parent.parent / "assets" / "logo.svg"
 FAVICON = Path(__file__).resolve().parent.parent / "assets" / "favicon.png"
+ASSETS = LOGO.parent
 
 
 @lru_cache(maxsize=1)
@@ -117,6 +118,36 @@ div[role="radiogroup"] { gap: .45rem; }
 hr { border-color: var(--kenar) !important; margin: 1.6rem 0 !important; }
 </style>
 """
+
+
+@lru_cache(maxsize=4)
+def _gorsel(ad: str) -> str:
+    p = ASSETS / ad
+    return base64.b64encode(p.read_bytes()).decode() if p.exists() else ""
+
+
+def arka_plan(ad: str):
+    """Yeşil arka plan görseli; içerik koyu, yarı saydam bir kartın içinde kalır."""
+    st.markdown(f"""<style>
+    [data-testid="stApp"] {{
+        background: #6a9f6c url("data:image/jpeg;base64,{_gorsel(ad)}") center / cover fixed no-repeat;
+    }}
+    .block-container {{
+        background: rgba(13, 16, 20, 0.90);
+        border-radius: 20px;
+        margin: 2.5rem auto 3rem;
+        padding: 1rem 2.2rem 3rem;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+        max-width: min(1180px, calc(100% - 4rem));
+    }}
+    .st-key-ust_menu {{
+        background: rgba(27, 60, 35, 0.95);
+        border-radius: 14px;
+        border-bottom: none;
+        padding: .7rem 1rem;
+        margin-top: .6rem;
+    }}
+    </style>""", unsafe_allow_html=True)
 
 
 def uygula():

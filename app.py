@@ -256,6 +256,7 @@ def urun_bul(img: np.ndarray):
 MODLAR = ["Fiyat karşılaştır", "Olgunluk analizi"]
 KEY = lens.api_key()
 mod = tema.ust_menu(MODLAR, KEY is not None)
+tema.arka_plan("arka_urun.jpg" if mod == MODLAR[0] else "arka_meyve.jpg")
 
 
 if mod == MODLAR[0]:
